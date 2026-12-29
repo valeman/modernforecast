@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+catboost_info/
+.DS_Store
+.env
+.env.*
+wip/
+
+# Local-only operational & profiling files (never committed to public repo)
+AGENTS.md
+EMPIRE_UPSTREAM_INBOX.md
+HANDOVER_BUILD_V1.md
+.agents/
+.claude/
+benchmarks/
+docs/
+.ops_private/
