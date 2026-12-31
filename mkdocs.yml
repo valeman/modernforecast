@@ -1,0 +1,88 @@
+site_name: modernforecast
+site_description: Unified, mathematically verified Python forecasting stack — Classical, Statistical, Machine Learning, Causal, Deep Learning, Transformers, and Foundation Models with finite-sample conformal prediction.
+site_url: https://valeman.github.io/modernforecast/
+repo_url: https://github.com/valeman/modernforecast
+repo_name: valeman/modernforecast
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; 2026 Valery Manokhin
+docs_dir: docs
+exclude_docs: |
+  DESIGN.md
+  PRODUCT.md
+  SECURITY.md
+theme:
+  name: material
+  features:
+    - navigation.instant
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.indexes
+    - navigation.path
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+  palette:
+    - scheme: default
+      toggle: {icon: material/brightness-7, name: Dark mode}
+    - scheme: slate
+      toggle: {icon: material/brightness-4, name: Light mode}
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: numpy
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+extra_javascript:
+  - javascripts/katex.js
+  - https://unpkg.com/katex@0/dist/katex.min.js
+  - https://unpkg.com/katex@0/dist/contrib/auto-render.min.js
+extra_css:
+  - https://unpkg.com/katex@0/dist/katex.min.css
+nav:
+  - Home: index.md
+  - Methods:
+    - whats-inside.md
+    - Diagnostics & Evaluation:
+      - "Forecastability & Fano bound": methods/forecastability.md
+      - "Proper metrics, FVA & DM/HLN": methods/metrics.md
+      - "Conformal intervals & causal audit": methods/conformal.md
+    - Classical & Statistical:
+      - "Baselines, ETS, ARIMA & state space": methods/stats.md
+      - "Intermittent & renewal demand": methods/intermittent.md
+      - "Hierarchical & MinT reconciliation": methods/hierarchical.md
+    - Machine Learning & Causal:
+      - "Tabular ML, GBDTs & MIMO": methods/ml.md
+      - "Causal elasticity, Synthetic Control & DiD": methods/causal.md
+      - "Multivariate VAR, Markov-Switching & DLM": methods/multivariate.md
+      - "Classification, DTW & Matrix Profile": methods/beyond.md
+      - "Cold-start, retraining & shadow gates": methods/mlops.md
+    - Deep Learning & Foundation:
+      - "Pure-NumPy & PyTorch deep learning": methods/dl.md
+      - "Foundation models, tokenizers & routing": methods/foundation.md
+  - Guides & Benchmarks:
+    - "User guide": guide.md
+    - "Benchmarks": benchmarks.md
+    - "Audits & verification": audits.md
+  - FAQ: faq.md
+  - API reference: api.md

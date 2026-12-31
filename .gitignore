@@ -22,5 +22,8 @@ HANDOVER_BUILD_V1.md
 .agents/
 .claude/
 benchmarks/
-docs/
+docs/DESIGN.md
+docs/PRODUCT.md
+docs/SECURITY.md
+site/
 .ops_private/

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "modernforecast: Unified, Mathematically Verified Python Forecasting Stack with Finite-Sample Conformal Prediction"
+authors:
+  - family-names: Manokhin
+    given-names: Valery
+version: 1.0.0
+date-released: "2026-12-29"
+license: MIT
+repository-code: "https://github.com/valeman/modernforecast"
+url: "https://valeman.github.io/modernforecast/"
+references:
+  - type: book
+    title: "Mastering Modern Time Series Forecasting, Second Edition (3-Volume Series)"
+    authors:
+      - family-names: Manokhin
+        given-names: Valery
+    year: 2026
+    url: "https://valeriy.ai/books/"

@@ -1,0 +1,63 @@
+# modernforecast
+
+> Unified, mathematically verified Python forecasting stack — Classical & Statistical, Machine Learning, Causal & Multivariate, Deep Learning, Transformers, and Foundation Models under one distribution-free conformal API. Core dependencies are strictly `numpy` and `conformalforecasting`, with PEP 562 lazy loading (`<15 ms` cold import).
+
+- Documentation: https://valeman.github.io/modernforecast/
+- Source: https://github.com/valeman/modernforecast
+- Companion Books: https://valeriy.ai/books/
+- License: MIT
+- Version: 1.0.0
+
+## Install
+
+`modernforecast` v1.0.0 installs directly from GitHub, paired with `conformalforecasting>=0.5.0` on PyPI:
+
+```bash
+pip install "conformalforecasting>=0.5.0"
+pip install "git+https://github.com/valeman/modernforecast.git@v1.0.0"
+
+# Optional extras on demand:
+pip install "modernforecast[fast] @ git+https://github.com/valeman/modernforecast.git@v1.0.0"   # Numba JIT
+pip install "modernforecast[ml] @ git+https://github.com/valeman/modernforecast.git@v1.0.0"     # CatBoost, LightGBM, XGBoost, scikit-learn, scipy
+pip install "modernforecast[dl] @ git+https://github.com/valeman/modernforecast.git@v1.0.0"     # PyTorch PatchTST / iTransformer / DeepQuantile
+pip install "modernforecast[fm] @ git+https://github.com/valeman/modernforecast.git@v1.0.0"     # PyTorch runtime for pretrained FM wrappers
+pip install "modernforecast[all] @ git+https://github.com/valeman/modernforecast.git@v1.0.0"    # Full optional stack
+```
+
+## Submodule Inventory (12 PEP 562 Lazy Submodules)
+
+- `modernforecast.forecastability`: `assess_forecastability`, `ForecastabilityReport`, `fano_predictability_bound`, `foreca_omega`, `permutation_entropy`, `weighted_permutation_entropy`, `spectral_entropy`, `spectral_flatness`, `approximate_entropy`, `sample_entropy`, `lempel_ziv_complexity`, `acf_values`, `acf_signal_energy`, `trend_seasonal_strength`, `intermittency_profile`, `hurst_exponent`, `naive_skill_snr`, `turning_point_zscore`.
+- `modernforecast.metrics`: `mae`, `rmse`, `smape`, `mase`, `rmsse`, `pinball_loss`, `scaled_pinball`, `winkler_score`, `interval_score`, `wis`, `crps_empirical`, `coverage`, `pit_values`, `fva`, `diebold_mariano` (2D-safe Student-t_{T-1} HLN-HAC), `rolling_origin_backtest`, `BacktestResult`, `evaluate`.
+- `modernforecast.conformal`: `vovk_order_index`, `vovk_quantile`, `SplitConformalForecaster`, `HorizonAdaptiveConformal`, `ACIConformal` (unbounded alpha_t), `EnbPIForecaster`, `ConformalQuantileRegressor`, `certify_causal_conformal`, `audit_prefix_causality`, `audit_batch_counterfactual`, `audit_martingale_impossibility`, `audit_calibration_causality`, `CausalAuditCheck`, `CausalConformalCertificate`.
+- `modernforecast.stats`: `ForecastOutput`, `Naive`, `SeasonalNaive`, `Drift`, `MovingAverage`, `AutoForecast`, `AutoARIMA`, `AutoETS`, `AutoTheta`, `AutoMFLES`, `AutoTBATS`, `AutoCES`, `SCUM`, `SES`, `Holt`, `DampedHolt`, `HoltWinters`, `MultHoltWinters`, `STLF`, `MSTL`, `Theta`, `TBATS`, `CrostonClassic`, `CrostonOptimized`, `CrostonSBA`, `TSB`, `ADIDA`, `IMAPA`, `Renewal`, `AutoIntermittent`, `MSSA`, `SSA`, `NBEATS`, `NHITS`, `PanelForecaster`, `ForecastResult`, `UnivariateResult`.
+- `modernforecast.hierarchical`: `BottomUpReconciler`, `TopDownReconciler`, `OLSReconciler`, `MinTReconciler`, `ConformalReconciler`, `schafer_strimmer_shrinkage`, `check_coherence`.
+- `modernforecast.ml`: `TemporalFeatureBuilder`, `RidgeLagForecaster`, `MIMOForecaster`, `CatBoostForecaster` (`has_time=True` enforced), `LightGBMForecaster`, `XGBoostForecaster`, `CustomLagForecaster`, `MLForecastOutput`, `check_extrapolation_risk`, `ExtrapolationReport`, `assert_temporal_no_shuffle`.
+- `modernforecast.causal`: `DoubleMLElasticity`, `ElasticityResult`, `SyntheticControlForecaster`, `SyntheticControlResult`, `DiDForecaster`, `DiDResult`.
+- `modernforecast.multivariate`: `VARForecaster`, `GrangerResult`, `MarkovSwitchingAR`, `MarkovSwitchingResult`, `BayesianDLM`, `DLMForecastResult`.
+- `modernforecast.beyond`: `MiniRocketTransformer`, `MiniRocketClassifier`, `dtw_distance`, `matrix_profile`, `MatrixProfileResult`.
+- `modernforecast.mlops`: `ColdStartPooler`, `ColdStartForecast`, `RetrainingPolicySimulator`, `RetrainingEconomicsResult`, `ShadowModeGate`, `ShadowGateResult`.
+- `modernforecast.dl`: Pure-NumPy `RevIN`, `DLinearForecaster`, `TSMixerForecaster`, `PatchAttentionForecaster`, `TS2VecEncoder`, `NeuralODEForecaster`, `STGNNForecaster`, lazy analytical `NBEATS`/`NHITS` (`NBEATSConfig`, `NHITSConfig`), and optional PyTorch `PatchTSTForecaster`, `iTransformerForecaster`, `DeepQuantileForecaster`, `DLForecastOutput`.
+- `modernforecast.foundation`: `MeanScaleTokenizer`, `PatchSequenceTokenizer`, `GIFTEvalEntry`, `GIFTEvalScorecard`, `FoundationRouter`, `FoundationRouteDecision`, `ChronosConformal`, `TimesFMConformal`, `MoiraiConformal`, `TabPFNTSConformal`, `FoundationForecastOutput`, `diagnose_regime_shift`.
+
+## Key Documentation Pages
+
+- Home & quickstarts: https://valeman.github.io/modernforecast/
+- Complete catalog (mapped to Volumes I-III): https://valeman.github.io/modernforecast/whats-inside/
+- End-to-end user guide: https://valeman.github.io/modernforecast/guide/
+- Forecastability & Fano bound: https://valeman.github.io/modernforecast/methods/forecastability/
+- Proper metrics, FVA & 2D HLN-HAC DM test: https://valeman.github.io/modernforecast/methods/metrics/
+- Conformal intervals & causal certification: https://valeman.github.io/modernforecast/methods/conformal/
+- Classical, ETS, ARIMA & state space: https://valeman.github.io/modernforecast/methods/stats/
+- Intermittent & renewal demand: https://valeman.github.io/modernforecast/methods/intermittent/
+- Hierarchical & MinT reconciliation: https://valeman.github.io/modernforecast/methods/hierarchical/
+- Tabular ML, GBDTs & MIMO: https://valeman.github.io/modernforecast/methods/ml/
+- Causal elasticity, Synthetic Control & DiD: https://valeman.github.io/modernforecast/methods/causal/
+- Multivariate VAR, Markov-Switching & DLM: https://valeman.github.io/modernforecast/methods/multivariate/
+- Classification, DTW & Matrix Profile: https://valeman.github.io/modernforecast/methods/beyond/
+- Cold-start, retraining & shadow gates: https://valeman.github.io/modernforecast/methods/mlops/
+- Deep learning (pure-NumPy & PyTorch): https://valeman.github.io/modernforecast/methods/dl/
+- Foundation models, tokenizers & routing: https://valeman.github.io/modernforecast/methods/foundation/
+- Verified benchmarks: https://valeman.github.io/modernforecast/benchmarks/
+- Audits & statistical verification: https://valeman.github.io/modernforecast/audits/
+- FAQ: https://valeman.github.io/modernforecast/faq/
+- API reference: https://valeman.github.io/modernforecast/api/

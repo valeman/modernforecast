@@ -2,10 +2,12 @@
 
 **Unified, mathematically verified Python forecasting — Classical & Statistical, Machine Learning, Causal & Multivariate, Deep Learning, Transformers, and Foundation Models under one clean, distribution-free conformal API.**
 
+[![Documentation](https://img.shields.io/badge/docs-valeman.github.io%2Fmodernforecast-blue.svg)](https://valeman.github.io/modernforecast/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-brightgreen.svg)](CHANGELOG.md)
 
+**Documentation:** https://valeman.github.io/modernforecast/ · **Companion Books:** https://valeriy.ai/books/  
 Author: **Valery Manokhin, PhD, MBA, CQF** (`val@valeriy.ai` · https://valeriy.ai/)  
 Copyright © 2026 Valery Manokhin. Licensed under the MIT License.
 
@@ -27,17 +29,20 @@ Production forecasting teams routinely stitch together incompatible libraries an
 
 ## Installation
 
+`modernforecast` v1.0.0 currently installs directly from GitHub (`valeman/modernforecast@v1.0.0`), paired with `conformalforecasting>=0.5.0` from PyPI:
+
 ```bash
 # Core pure-NumPy stack (Stats, Forecastability, Metrics, Conformal, Hierarchical,
 # Causal, Multivariate, Beyond/TSAD, MLOps, pure-NumPy DL & FM Tokenizers/Routing)
-pip install modernforecast
+pip install "conformalforecasting>=0.5.0"
+pip install "git+https://github.com/valeman/modernforecast.git@v1.0.0"
 
 # Optional extras installed strictly on demand
-pip install "modernforecast[fast]"     # Numba JIT acceleration
-pip install "modernforecast[ml]"       # CatBoost, LightGBM, XGBoost, scikit-learn
-pip install "modernforecast[dl]"       # Optional PyTorch PatchTST / iTransformer / DeepQuantile
-pip install "modernforecast[fm]"       # Optional PyTorch runtime for pretrained FM backends
-pip install "modernforecast[all]"      # Full stack including pandas & polars adapters
+pip install "modernforecast[fast] @ git+https://github.com/valeman/modernforecast.git@v1.0.0"   # Numba JIT acceleration
+pip install "modernforecast[ml] @ git+https://github.com/valeman/modernforecast.git@v1.0.0"     # CatBoost, LightGBM, XGBoost, scikit-learn
+pip install "modernforecast[dl] @ git+https://github.com/valeman/modernforecast.git@v1.0.0"     # Optional PyTorch PatchTST / iTransformer / DeepQuantile
+pip install "modernforecast[fm] @ git+https://github.com/valeman/modernforecast.git@v1.0.0"     # Optional PyTorch runtime for pretrained FM backends
+pip install "modernforecast[all] @ git+https://github.com/valeman/modernforecast.git@v1.0.0"    # Full stack including pandas & polars adapters
 ```
 
 ---
@@ -92,7 +97,7 @@ print(diebold_mariano(y[-12:], fc.predictions, naive_fc.predictions, h=12, hln_c
 
 # 4) Online Adaptive Conformal Inference under distribution shift
 aci = ACIConformal(alpha=0.10, gamma=0.05, window=40).calibrate(np.abs(rng.normal(0, 1, 30)))
-lo, hi, err = aci.predict_and_update(point_pred=170.0, y_true=171.2)
+lo, hi, err = aci.predict_and_update(y_pred=170.0, y_true=171.2)
 ```
 
 ### 2. Global ML, Causal Elasticity, Hierarchical MinT & Shadow Gating
@@ -172,7 +177,7 @@ print("Clean geometric-mean rel-MASE:", round(scorecard["gmean_rel_mase"], 4))
 
 ### 23-Series Real Benchmark (M4 + M3 + Tourism, `OPENBLAS_NUM_THREADS=1`)
 
-Evaluated strictly out-of-sample across `m3_monthly`, `m3_other`, `m4_daily`, `m4_monthly`, `m4_quarterly`, `tourism_monthly`, and `tourism_quarterly` (see [`benchmarks/BENCHMARK_V100_REPORT.md`](benchmarks/BENCHMARK_V100_REPORT.md) and [`benchmarks/bench_v100_datasets.py`](benchmarks/bench_v100_datasets.py)):
+Evaluated strictly out-of-sample across `m3_monthly`, `m3_other`, `m4_daily`, `m4_monthly`, `m4_quarterly`, `tourism_monthly`, and `tourism_quarterly` (see [Benchmarks](https://valeman.github.io/modernforecast/benchmarks/) and [Audits & verification](https://valeman.github.io/modernforecast/audits/)):
 
 | Model | `n_ok` | Latency (`ms/series`) | `MASE` | `RMSSE` | `Cov@80%` | `Cov@95%` |
 |---|---:|---:|---:|---:|---:|---:|
